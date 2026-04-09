@@ -3,19 +3,25 @@ from funcoes import *
 #variaveis e semelhantes
 lista_opcoes = ["1", "2", "3", "4", "0"]
 resp = "1"
-
+materias = []
 
 while resp != "0":
-    print("\nORGANIZADOR DE ESTUDOS")
-    print("1- Cadastrar matérias ou tarefas de estudo")
-    print("2- Definir quanto tempo pretende estudar cada uma")
-    print("3- Ver uma lista de tudo que você tem para estudar")
-    print("4- Marcar o que já concluí")
+    print("\n======================================================")
+    print("ORGANIZADOR DE ESTUDOS")
+    print("1- Cadastrar materias de estudo")
+    print("2- Cadastrar tarefas de estudo")
+    print("3- Definir quanto tempo pretende estudar cada uma")
+    print("4- Ver uma lista de tudo que você tem para estudar")
+    print("5- Marcar o que já concluí")
     print("0 - Sair")
+    print("\n======================================================")
     resp = input("Digite a opção desejada: ")
+    print("======================================================")
 
     if resp == "1":
-        print("Opção 1 selecionada")
+        materia = cadastrar_materia()
+        materias.append(materia)
+        print(f"\n{materia} cadastrada com sucesso!")
 
     elif resp == "2":
         print("Opção 2 selecionada")
