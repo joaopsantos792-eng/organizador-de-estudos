@@ -29,7 +29,7 @@ def cadastrar_tarefa():
         
         materia_tarefa = input(": ")
         #adiciona a matéria da tarefa digitada pelo usuário na lista de materias da tarefa
-        materia_da_tarefa = materias_da_tarefa.append(materia_tarefa)
+        materias_da_tarefa.append(materia_tarefa)
 
         descricao = input("Digite oque você deve fazer na tarefa: ")
         #adiciona a descrição da tarefa digitada pelo usuário na lista de descrição das tarefas
@@ -44,11 +44,31 @@ def cadastrar_tarefa():
         for i in range(len(tarefas)):
             print("\n======================================================")
             #mostrar o titulo da tarefa e ao lado a materia correpondente aa ela
-            print(f"\n{tarefas[i]}: {materias_da_tarefa[i]}")
+            print(f"\n{i}-{tarefas[i]}: {materias_da_tarefa[i]}")
             #mostrar a descrição da tarefa
             print(f"\n{descricao_tarefas[i]}")
             #mostrar o status da tarefa
             print(f"\nSTATUS: {status_tarefas[i]}")
-            print("\n======================================================")
+
+            #mostra as opções de gerenciamento das tarefas cadastradas do usuario
+            print("\nOPÇÕES DE GERENCIAMENTO DA TAREFA")
+            print("1- Marcar como concluída")
+            print("2- Ver a proxima tarefa")
+            print("0- Voltar para o menu principal")
+            resp_gerenciamento = input(": ")
+
+            if resp_gerenciamento == "1":
+                print(f"Tarefa {i}-{tarefas[i]} marcada como concluída!")
+                #muda o status da tarefa para "Concluída" na lista de status das tarefas
+                status_tarefas[i] = "Concluída"
+
+            elif resp_gerenciamento == "2":
+                #continua para a próxima tarefa sem realizar nenhuma ação na tarefa atual
+                continue
+
+            elif resp_gerenciamento == "0":
+                #volta para o menu principal sem realizar nenhuma ação na tarefa atual
+                break
     else:
-        pass
+        print("Opção inválida. Por favor, escolha uma opção válida.")
+
